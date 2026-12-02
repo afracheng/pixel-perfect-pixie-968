@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Menu } from "lucide-react";
 import logo from "@/assets/logo.png";
 import heroPortrait from "@/assets/hero-portrait.jpg";
 import { BRAND, SERVICES, SOCIAL_LINKS, SITE_URL, canonicalUrl } from "@/lib/site";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const nav = [
   { to: "/about", label: "認識日日眉好" },
@@ -22,15 +24,33 @@ export function LineButton({ children = "LINE 免費評估", className = "" }: {
   );
 }
 
+const navLinkCls = "whitespace-nowrap border-b border-transparent py-1 transition hover:text-champagne";
+const navActive = { className: "border-primary text-primary" };
+const menuActive = { className: "text-champagne" };
+
 export function Header() {
+  const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center">
+      <div className="container-page flex h-16 items-center gap-6">
         <Link to="/" className="mr-auto flex items-center gap-2 whitespace-nowrap">
           <span className="font-serif text-base tracking-widest md:text-lg">{BRAND.name}</span>
           <img src={logo} alt="" width={853} height={435} className="h-6 w-auto md:h-7" />
         </Link>
+        <nav aria-label="主選單" className="hidden items-center gap-5 text-sm lg:flex">
+          {nav.map((n) => <Link key={n.to} to={n.to} className={navLinkCls} activeProps={navActive}>{n.label}</Link>)}
+        </nav>
         <LineButton className="px-4 py-2 text-xs lg:text-sm">LINE 諮詢</LineButton>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger className="-mr-2 p-2 lg:hidden" aria-label="開啟選單"><Menu className="size-5" aria-hidden="true" /></SheetTrigger>
+          <SheetContent side="right" className="w-72">
+            <SheetTitle className="font-serif text-base tracking-widest">{BRAND.name}</SheetTitle>
+            <nav aria-label="主選單" className="mt-8 flex flex-col gap-1">
+              <Link to="/" className="py-3" activeOptions={{ exact: true }} activeProps={menuActive} onClick={() => setOpen(false)}>首頁</Link>
+              {nav.map((n) => <Link key={n.to} to={n.to} className="py-3" activeProps={menuActive} onClick={() => setOpen(false)}>{n.label}</Link>)}
+            </nav>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );

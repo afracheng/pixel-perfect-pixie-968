@@ -10,7 +10,7 @@ describe("Case comparison", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
   it("compares two selected clients and allows deselection", () => {
-    const cases: PortfolioCase[] = [1, 2, 3].map((id) => ({ id: String(id), serviceSlug: "powder-brows", title: `測試案例${id}`, before: "/test-before.jpg", after: "/test-after.jpg", afterLabel: "恢復後", need: "測試需求", design: "測試設計", outcome: "測試追蹤" }));
+    const cases: PortfolioCase[] = [1, 2, 3].map((id) => ({ id: String(id), serviceSlug: "powder-brows", title: `測試案例${id}`, tags: [], before: "/test-before.jpg", after: "/test-after.jpg", afterLabel: "恢復後", need: "測試需求", design: "測試設計", outcome: "測試追蹤" }));
     render(<CaseComparison cases={cases} />);
     const clickFirst = (name: string) => {
       const button = screen.getAllByRole("button", { name })[0];

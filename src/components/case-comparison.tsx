@@ -40,7 +40,7 @@ export function CaseComparison({ cases }: { cases: PortfolioCase[] }) {
             <p className="mt-4 text-sm text-muted-foreground">真實案例照片與設計紀錄整理中。</p>
           </div>
         ) : <div className="mt-6 grid gap-8 md:grid-cols-2">{cases.map((item) => (
-          <article key={item.id} className="min-w-0 rounded border bg-card p-4 sm:p-6">
+          <article key={item.id} id={item.id} className="min-w-0 scroll-mt-24 rounded border bg-card p-4 sm:p-6">
             <h3 className="mb-4 text-lg">{item.title}</h3>
             <PhotoPair item={item} />
             <CaseDetails item={item} />

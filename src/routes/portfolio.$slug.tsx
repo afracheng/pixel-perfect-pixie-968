@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getService } from "@/lib/site";
-import { CtaBand, PageHead, seo, TbdNote, breadcrumbJsonLd } from "@/components/site";
+import { CtaBand, seo, TbdNote, breadcrumbJsonLd } from "@/components/site";
+import { GalleryHero, ServiceChips } from "@/components/portfolio-gallery";
 import { CaseComparison } from "@/components/case-comparison";
 import { PORTFOLIO_CASES } from "@/lib/portfolio";
 
@@ -32,9 +33,10 @@ function PortfolioCategory() {
   const service = Route.useLoaderData();
   return (
     <>
-      <PageHead eyebrow={service.en} title={`${service.name}作品案例`} crumbs={[{ label: "作品案例", to: "/portfolio" }, { label: `${service.name}案例` }]} />
-      <section className="container-page py-16">
-        <TbdNote>僅刊登取得顧客授權的真實案例，保留原始照片；個人膚況與恢復結果因人而異。</TbdNote>
+      <GalleryHero title={`${service.name}作品集`} crumbs={[{ label: "作品案例", to: "/portfolio" }, { label: `${service.name}案例` }]} />
+      <section className="container-page py-12 md:py-16">
+        <ServiceChips active={service.slug} />
+        <div className="mt-6"><TbdNote>僅刊登取得顧客授權的真實案例，保留原始照片；個人膚況與恢復結果因人而異。</TbdNote></div>
         <CaseComparison key={service.slug} cases={PORTFOLIO_CASES.filter((item) => item.serviceSlug === service.slug)} />
         <div className="mt-8 flex flex-wrap gap-6 text-sm text-champagne">
           <Link to="/portfolio">← 返回作品案例</Link>
